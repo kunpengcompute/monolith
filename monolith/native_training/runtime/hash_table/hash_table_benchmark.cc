@@ -12,9 +12,27 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Copyright 2025 Huawei Technologies Co., Ltd.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 //
 // Created by david on 2020-11-27.
 //
+
+//
+// Modifications:
+// - 2025 BoostKit: Embedding lookup with ARM optimization.
 
 #include <unordered_map>
 
@@ -28,15 +46,19 @@
 #include "monolith/native_training/runtime/hash_table/cuckoohash/cuckoo_embedding_hash_table.h"
 #include "monolith/native_training/runtime/hash_table/embedding_hash_table_factory.h"
 
+#include <iostream>
+#include <chrono>
+
 namespace monolith {
 namespace hash_table {
 namespace {
 
 namespace proto2 = ::google::protobuf;
 
-EmbeddingHashTableConfig SetupHashTableConfig(size_t dim) {
-  EmbeddingHashTableConfig config;
-  CHECK(proto2::TextFormat::ParseFromString(absl::StrFormat(R"(
+EmbeddingHashTableConfig SetupHashTableConfig(size_t dim)
+{
+    EmbeddingHashTableConfig config;
+    CHECK(proto2::TextFormat::ParseFromString(absl::StrFormat(R"(
     entry_config {
       segments {
         dim_size: %lu
@@ -46,12 +68,13 @@ EmbeddingHashTableConfig SetupHashTableConfig(size_t dim) {
     }
     cuckoo {}
   )",
-                                                            dim),
-                                            &config));
-  return config;
+                                                              dim),
+                                              &config));
+    return config;
 }
 
-void BM_Insert(benchmark::State& state) {  // NOLINT
+void BM_Insert(benchmark::State& state) 
+{  // NOLINT
   auto entry_num = state.range(0);
   auto thread_num = state.range(1);
   auto dim = state.range(2);
@@ -83,75 +106,63 @@ void BM_Insert(benchmark::State& state) {  // NOLINT
   }
 }
 
-void BM_Find(benchmark::State& state) {  // NOLINT
-  auto entry_num = state.range(0);
-  auto thread_num = state.range(1);
-  auto dim = state.range(2);
-  monolith::concurrency::ThreadPool thread_pool(thread_num);
-  auto config = SetupHashTableConfig(dim);
-  auto table = NewEmbeddingHashTableFromConfig(config);
+void BM_Find(benchmark::State &state)
+{  // NOLINT
+    auto entry_num = state.range(0);  // 2000 * 10000 * 10
+    auto thread_num = state.range(1);
+    auto dim = state.range(2);  // 32
+    monolith::concurrency::ThreadPool thread_pool(thread_num);
+    auto config = SetupHashTableConfig(dim);
+    auto table = NewEmbeddingHashTableFromConfig(config);
 
-  std::vector<float> vector(dim);
-  absl::BitGen bit_gen;
-  for (auto& val : vector) {
-    val = absl::Uniform<float>(bit_gen, -1.f, 1.f);
-  }
-  for (size_t i = 0; i < entry_num; ++i) {
-    table->AssignAdd(i, absl::MakeSpan(vector), 0);
-  }
-
-  std::vector<int64_t> ids_to_find(entry_num / thread_num);
-  for (size_t i = 0; i < ids_to_find.size(); ++i) {
-    ids_to_find[i] = absl::Uniform<int64_t>(bit_gen, 0, 2 * entry_num);
-  }
-
-  for (auto _ : state) {
-    std::atomic_int join(thread_num);
-    auto Lookup = [&]() {
-      std::vector<float> vector(dim);
-      for (int64_t id : ids_to_find) {
-        table->Lookup(id, absl::MakeSpan(vector));
-      }
-      --join;
-    };
-
-    for (int64_t i = 0; i < thread_num; ++i) {
-      thread_pool.Schedule(Lookup);
+    std::vector<float> vector(dim);
+    absl::BitGen bit_gen;
+    for (auto &val : vector) {
+        val = absl::Uniform<float>(bit_gen, -1.f, 1.f);
     }
 
-    while (join) {
+    for (size_t i = 0; i < entry_num; ++i) {
+        table->AssignAdd(i, absl::MakeSpan(vector), 0);
     }
-  }
+    std::vector<int64_t> ids_to_find(entry_num);
+    for (size_t i = 0; i < ids_to_find.size(); ++i) {
+        ids_to_find[i] = absl::Uniform<int64_t>(bit_gen, 0, 2 * entry_num);
+    }
+    std::cout << "Start---------------------------: " << std::endl;
+
+    for (auto _ : state) {
+        std::atomic<int64_t> remaining(thread_num);   // 跟踪剩余线程数
+        const size_t total_ids = ids_to_find.size();  // 获取总ID数量
+        // 为每个线程分配不同的ID区间
+        for (int64_t thread_idx = 0; thread_idx < thread_num; ++thread_idx) {
+            thread_pool.Schedule([&, thread_idx]() {
+                // 计算当前线程负责的ID范围 [start, end)
+                const size_t chunk_size = (total_ids + thread_num - 1) / thread_num;  // 向上取整
+                const size_t start = thread_idx * chunk_size;
+                const size_t end = std::min(start + chunk_size, total_ids);
+                // 每个线程使用自己的vector缓冲区
+                std::vector<float> vector(dim);
+                // 只处理当前线程负责的ID子集
+                for (size_t i = start; i < end; ++i) {
+                    int64_t id = ids_to_find[i];
+                    table->Lookup(id, absl::MakeSpan(vector));
+                }
+                // 线程完成后递减计数器
+                --remaining;
+            });
+        }
+
+        while (remaining > 0) {}
+    }
 }
 
-/*
-  Run on (12 X 2592 MHz CPU s)
-  CPU Caches:
-    L1 Data 32 KiB (x12)
-    L1 Instruction 32 KiB (x12)
-    L2 Unified 256 KiB (x12)
-    L3 Unified 12288 KiB (x1)
-  Load Average: 1.74, 1.35, 0.68
-  ------------------------------------------------------------------
-  Benchmark                        Time             CPU   Iterations
-  ------------------------------------------------------------------
-  BM_Insert/10000000/1/32 7834986861 ns   7833447327 ns            1
-  BM_Insert/1000000/10/32 5021482710 ns   5019782037 ns            1
-  BM_Find/10000000/1/32   6015355836 ns   6015255039 ns            1
-  BM_Find/10000000/10/32  4677797500 ns   4677690867 ns            1
-*/
-
-// single thread, insert 10^7 entries
-BENCHMARK(BM_Insert)->Args({1000 * 10000, 1, 32});
-
-// 10 threads, insert 10^7 = 10^6 * 10 entries
-BENCHMARK(BM_Insert)->Args({100 * 10000, 10, 32});
-
-// single thread, find 10^7 times from 10^7 entries
-BENCHMARK(BM_Find)->Args({1000 * 10000, 1, 32});
-
-// 10 threads, find 10^7 = 10^6 * 10 times from 10^7 entries
-BENCHMARK(BM_Find)->Args({1000 * 10000, 10, 32});
+// TOGGLE_ARGS
+BENCHMARK(BM_Find)->Args({2000 * 10000 * 10, 1, 32});
+BENCHMARK(BM_Find)->Args({2000 * 10000 * 10, 4, 32});
+BENCHMARK(BM_Find)->Args({2000 * 10000 * 10, 8, 32});
+BENCHMARK(BM_Find)->Args({2000 * 10000 * 10, 12, 32});
+BENCHMARK(BM_Find)->Args({2000 * 10000 * 10, 16, 32});
+BENCHMARK(BM_Find)->Args({2000 * 10000 * 10, 32, 32});
 
 }  // namespace
 }  // namespace hash_table

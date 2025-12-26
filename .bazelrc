@@ -61,11 +61,7 @@ build --define=with_xla_support=true
 
 # Some native optimizations
 build --copt=-O3
-build --copt=-mavx 
-build --copt=-mavx2 
-build --copt=-mfma 
-build --copt=-msse4.1 
-build --copt=-msse4.2
+build --copt=-march=armv8.6-a+sve
 
 # TF currently relies on some bazel deprecated behavior, removes theses options
 # once TF fixes bugs.
