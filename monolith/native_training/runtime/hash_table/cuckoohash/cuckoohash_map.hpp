@@ -12,8 +12,27 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Copyright 2025 Huawei Technologies Co., Ltd.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 /** This cuckoo hash implementation is adapted from
  * https://github.com/efficient/libcuckoo.git */
+
+//
+// Modifications:
+// - 2025 BoostKit: Enhanced cuckoo hash table concurrency via increased lock granularity (1<<20).
+// - 2025 BoostKit: Refined rehash logic to skip migrated locks during resizing.
 
 #ifndef MONOLITH_NATIVE_TRAINING_RUNTIME_HASH_TABLE_CUCKOOHASH_CUCKOOHASH_MAP_HPP_
 #define MONOLITH_NATIVE_TRAINING_RUNTIME_HASH_TABLE_CUCKOOHASH_CUCKOOHASH_MAP_HPP_
@@ -1105,8 +1124,14 @@ class cuckoohash_map {
     if (l2 != l1) {
       locks[l2].lock();
     }
-    rehash_lock<kIsLazy>(l1);
-    rehash_lock<kIsLazy>(l2);
+    // Only trigger rehash for locks that haven't been migrated yet.
+    // Skip rehash if the lock has already been migrated during resizing.
+    if(!locks[l1].is_migrated()){
+      rehash_lock<kIsLazy>(l1);
+    }
+    if(!locks[l2].is_migrated()){
+      rehash_lock<kIsLazy>(l2);
+    }
     return TwoBuckets(locks, i1, i2, normal_mode());
   }
 
@@ -2123,7 +2148,8 @@ class cuckoohash_map {
   // This class is a friend for unit testing
   friend class UnitTestInternalAccess;
 
-  static constexpr size_type kMaxNumLocks = 1UL << 16;
+  // Increased from 1UL << 16 to 1UL << 20 to reduce lock contention.
+  static constexpr size_type kMaxNumLocks = 1UL << 20;
 
   locks_t &get_current_locks() const { return all_locks_.back(); }
 

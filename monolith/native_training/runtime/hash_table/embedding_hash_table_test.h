@@ -12,6 +12,24 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Copyright 2025 Huawei Technologies Co., Ltd.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+//
+// Modifications:
+// - 2025 BoostKit: Modified ReadWriteEmbeddingHashTableTest for more test cases.
+
 #ifndef MONOLITH_NATIVE_TRAINING_RUNTIME_HASH_TABLE_EMBEDDING_HASH_TABLE_TEST_H_
 #define MONOLITH_NATIVE_TRAINING_RUNTIME_HASH_TABLE_EMBEDDING_HASH_TABLE_TEST_H_
 
@@ -90,6 +108,12 @@ TEST_P(ReadWriteEmbeddingHashTableTest, SingleThread) {
     last_update_ts_sec: 0
   )",
                                       &expect);
+  int dim = config.entry_config().segments(0).dim_size();
+  expect.clear_num();
+  expect.add_num(1.0f);
+  for (int i = 1; i < dim; ++i) {
+    expect.add_num(0.0f);
+  }
   EXPECT_EQ(entries[1].SerializeAsString(), expect.SerializeAsString());
 }
 

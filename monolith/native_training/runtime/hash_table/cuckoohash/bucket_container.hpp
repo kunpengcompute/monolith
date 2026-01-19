@@ -12,6 +12,24 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Copyright 2025 Huawei Technologies Co., Ltd.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+//
+// Modifications:
+// - 2025 BoostKit: Added cache-line alignment to bucket structure to reduce false sharing.
+
 #ifndef _MONOLITH_NATIVE_TRAINING_RUNTIME_HASH_TABLE_CUCKOOHASH_BUCKET_CONTAINER_HPP
 #define _MONOLITH_NATIVE_TRAINING_RUNTIME_HASH_TABLE_CUCKOOHASH_BUCKET_CONTAINER_HPP
 
@@ -68,8 +86,13 @@ class bucket_container {
    * in place. The lifetime of bucket data should be managed by the container.
    * It is the user's responsibility to confirm whether the data they are
    * accessing is live or not.
+   *
+   * This class is aligned to a 64-byte boundary using LIBCUCKOO_ALIGNAS(64)
+   * to ensure it occupies its own cache line. This reduces false sharing
+   * between adjacent buckets when accessed concurrently by multiple threads,
+   * improving performance on multi-core systems.
    */
-  class bucket {
+  class LIBCUCKOO_ALIGNAS(64) bucket {
    public:
     bucket() noexcept : occupied_() {}
 
