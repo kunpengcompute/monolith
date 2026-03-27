@@ -114,7 +114,7 @@
 
 5. 安装鲲鹏系统库。
 
-    openEuler系统可以按照[鲲鹏社区](https://www.hikunpeng.com/document/detail/zh/kunpengaccel/system-lib/dg-avx2ki/kunpengaccel_ksl_16_0004.html)提供的教程进行安装。debian系统需要根据[KQMalloc](https://gitcode.com/boostkit/kqmalloc)和[kpglibc](https://gitcode.com/boostkit/kpglibc)开源代码仓的构建脚本进行构建。本项目依赖KQMalloc和kpglibc两个系统库，假设它们已被安装在“/usr/local/ksl/lib“目录下。
+    openEuler系统可以按照[鲲鹏社区](https://www.hikunpeng.com/document/detail/zh/kunpengaccel/system-lib/dg-avx2ki/kunpengaccel_ksl_16_0004.html)提供的教程进行安装。debian系统需要提issue联系工作人员获取。本项目依赖KQMalloc和kpglibc两个系统库，假设它们已被安装在“/usr/local/ksl/lib“目录下。
 
     >![](public_sys-resources/icon-notice.gif) **须知：** 
     >安装前请校验软件包完整性，并阅读《鲲鹏应用使能套件 BoostKit 用户许可协议 2.0》。

@@ -1,5 +1,7 @@
 # 快速入门
 
+请用户先按照[编译指南](installation_guide.md)完成安装，再进行快速入门。
+
 ## 性能测试
 
 执行以下命令启动Embedding Lookup性能基准测试。
