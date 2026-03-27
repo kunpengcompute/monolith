@@ -1,8 +1,8 @@
-# 快速入门<a name="ZH-CN_TOPIC_0000002535791207"></a>
+# 快速入门
 
-## 性能测试<a name="ZH-CN_TOPIC_0000002535895943"></a>
+## 性能测试
 
-执行以下命令启动Embedding Lookup性能基准测试：
+执行以下命令启动Embedding Lookup性能基准测试。
 
 ```bash
 cd /path/to/monolith 
@@ -41,9 +41,9 @@ BM_Find/200000000/16/32 2075133562 ns 2075018770 ns 1
 BM_Find/200000000/32/32 1806290150 ns 1805845290 ns 1
 ```
 
-## 单元测试（UT）<a name="ZH-CN_TOPIC_0000002504255972"></a>
+## 单元测试（UT）
 
-验证功能正确性及环境配置是否正常：
+验证功能正确性及环境配置是否正常。
 
 ```bash
 cd /path/to/monolith
