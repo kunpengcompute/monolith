@@ -47,7 +47,6 @@
 
 ## 源码编译
 
-
 1. 获取monolith开源代码。假设安装路径为“/path/to“。
 
     ```bash
@@ -114,14 +113,11 @@
 
 5. 安装鲲鹏系统库。
 
-    openEuler系统可以按照[鲲鹏社区](https://www.hikunpeng.com/document/detail/zh/kunpengaccel/system-lib/dg-avx2ki/kunpengaccel_ksl_16_0004.html)提供的教程进行安装。debian系统需要提issue联系工作人员获取。本项目依赖KQMalloc和kpglibc两个系统库，假设它们已被安装在“/usr/local/ksl/lib“目录下。
+    本项目依赖KQMalloc和kpglibc两个系统库，假设它们已被安装在“/usr/local/ksl/lib“目录下。openEuler系统可以按照[鲲鹏社区](https://www.hikunpeng.com/document/detail/zh/kunpengaccel/system-lib/dg-avx2ki/kunpengaccel_ksl_16_0004.html)提供的教程进行KQMalloc和kpglibc的安装。Debian系统需要提issue联系工作人员获取。
 
-    >![](public_sys-resources/icon-notice.gif) **须知：** 
-    >安装前请校验软件包完整性，并阅读《鲲鹏应用使能套件 BoostKit 用户许可协议 2.0》。
+6. 安装Python与NumPy。
 
-6. 安装python与numpy
-
-    假设python环境安装在/path/to目录下。执行下列指令，即可创建python虚拟环境，并安装numpy库：
+    假设Python环境安装在/path/to目录下。执行下列指令，即可创建Python虚拟环境，并安装NumPy库。
 
     ```bash
     apt install python3 python3-pip python3-venv
@@ -131,11 +127,11 @@
     pip install numpy
     ```
 
-    后续执行时，都要确认已激活安装numpy的python环境。
+    后续执行时，都要确认已激活安装NumPy的Python环境。
 
 7. 编译源码。
 
-    假设源码存放于“/path/to/monolith“目录下，在本目录下创建一个脚本，命名为test.sh，并写入以下内容：
+    假设源码存放于“/path/to/monolith“目录下，在本目录下创建一个脚本，命名为test.sh，并写入以下内容。
 
     ```bash
     export CC=clang-16
@@ -143,13 +139,13 @@
     KQMALLOC_USE_THP=-1 LD_PRELOAD=/usr/local/ksl/lib/libkqmalloc.so:/usr/local/ksl/lib/libkpglibc.so numactl -C 288-335 -m 6 ./bazel-3.4.0-linux-arm64 run --copt=-DENABLE_KP //monolith/native_training/runtime/hash_table:hash_table_benchmark
     ```
 
-    保存并退出后，首先为test.sh脚本添加可执行权限：
+    保存并退出后，首先为test.sh脚本添加可执行权限。
 
     ```bash
     chmod +x test.sh
     ```
 
-    确保已将LLVM 16.0.6添加到环境变量后，执行test.sh脚本以编译并运行Embedding\_Lookup性能测试：
+    确保已将LLVM 16.0.6添加到环境变量后，执行test.sh脚本以编译并运行Embedding\_Lookup性能测试。
 
     ```bash
     sh test.sh
@@ -161,7 +157,7 @@
     >- LD\_PRELOAD：表示预加载鲲鹏优化库以替换默认内存管理和glibc行为。
     >- numactl -C 288-335 -m 6：表示绑定到指定NUMA节点和CPU核心，单NUMA执行。
 
-    编译过程中，使用较高版本的 GCC或Clang（如 GCC 12 及以上）编译时，可能会出现如下错误：
+    编译过程中，使用较高版本的 GCC或Clang（如 GCC 12 及以上）编译时，可能会出现如下错误。
 
     ```bash
     ERROR: /root/.cache/bazel/_bazel_root/xxxx/external/com_github_google_benchmark/BUILD.bazel:11:11: C++ compilation of rule "@com_github_google benchmark//:benchmark' failed (Exit 1)
@@ -169,12 +165,12 @@
     external/com_github_google_benchmark/src/benchmark_register.h:22:30: error: no member named 'numeric_limits' in namespace 'std'
     ```
 
-    原因：新版 GCC或Clang 对 C++ 标准库头文件的依赖更加严格，某些符号（如 std::numeric\_limits）必须显式包含对应头文件 <limits\> 才能使用。
+    原因：新版GCC或Clang对C++标准库头文件的依赖更加严格，某些符号（如 std::numeric\_limits）必须显式包含对应头文件 <limits\> 才能使用。
 
-    在报错提示的源文件中手动添加 \#include <limits\>。例如，若错误发生在以下文件：
+    解决方法：在报错提示的源文件中手动添加 \#include <limits\>。例如，若错误发生在以下文件：
 
     ```bash
     /root/.cache/bazel/_bazel_root/774c0a1e2be21d5e7cacc54e76797631/external/com_github_google_benchmark/src/benchmark_register.h 
     ```
 
-    编辑该文件，在其头部（通常在其他标准头文件之后）加入：\#include <limits\>。保存后重新执行编译命令即可。
+    编辑benchmark_register.h文件，在其头部（通常在其他标准头文件之后）加入：\#include <limits\>。保存后重新执行编译命令即可。
