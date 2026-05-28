@@ -1,4 +1,4 @@
-# 编译指南
+# 安装指南
 
 ## 已验证环境
 
@@ -12,12 +12,7 @@
 </th>
 </tr>
 </thead>
-<tbody><tr id="row28931711153510"><td class="cellrowborder" valign="top" width="30%" headers="mcps1.2.3.1.1 "><p id="p18893161193517"><a name="p18893161193517"></a><a name="p18893161193517"></a>算法</p>
-</td>
-<td class="cellrowborder" valign="top" width="70%" headers="mcps1.2.3.1.2 "><p id="p1989317119359"><a name="p1989317119359"></a><a name="p1989317119359"></a>monolith</p>
-</td>
-</tr>
-<tr id="row144833414330"><td class="cellrowborder" valign="top" width="30%" headers="mcps1.2.3.1.1 "><p id="p64814345332"><a name="p64814345332"></a><a name="p64814345332"></a>操作系统</p>
+<tbody><tr id="row144833414330"><td class="cellrowborder" valign="top" width="30%" headers="mcps1.2.3.1.1 "><p id="p64814345332"><a name="p64814345332"></a><a name="p64814345332"></a>操作系统</p>
 </td>
 <td class="cellrowborder" valign="top" width="70%" headers="mcps1.2.3.1.2 "><p id="p1248134123311"><a name="p1248134123311"></a><a name="p1248134123311"></a>Debian12 5.15</p>
 </td>
@@ -157,20 +152,28 @@
     >- LD\_PRELOAD：表示预加载鲲鹏优化库以替换默认内存管理和glibc行为。
     >- numactl -C 288-335 -m 6：表示绑定到指定NUMA节点和CPU核心，单NUMA执行。
 
-    编译过程中，使用较高版本的 GCC或Clang（如 GCC 12 及以上）编译时，可能会出现如下错误。
+## 常见问题
 
-    ```bash
-    ERROR: /root/.cache/bazel/_bazel_root/xxxx/external/com_github_google_benchmark/BUILD.bazel:11:11: C++ compilation of rule "@com_github_google benchmark//:benchmark' failed (Exit 1)
-    In file included from external/com_github_google_benchmark/src/benchmark_register.cc:15:
-    external/com_github_google_benchmark/src/benchmark_register.h:22:30: error: no member named 'numeric_limits' in namespace 'std'
-    ```
+**问题详细描述**
 
-    原因：新版GCC或Clang对C++标准库头文件的依赖更加严格，某些符号（如 std::numeric\_limits）必须显式包含对应头文件 <limits\> 才能使用。
+编译过程中，使用较高版本的 GCC或Clang（如 GCC 12 及以上）编译时，可能会出现如下错误。
 
-    解决方法：在报错提示的源文件中手动添加 \#include <limits\>。例如，若错误发生在以下文件：
+```bash
+ERROR: /root/.cache/bazel/_bazel_root/xxxx/external/com_github_google_benchmark/BUILD.bazel:11:11: C++ compilation of rule "@com_github_google benchmark//:benchmark' failed (Exit 1)
+In file included from external/com_github_google_benchmark/src/benchmark_register.cc:15:
+external/com_github_google_benchmark/src/benchmark_register.h:22:30: error: no member named 'numeric_limits' in namespace 'std'
+```
 
-    ```bash
-    /root/.cache/bazel/_bazel_root/774c0a1e2be21d5e7cacc54e76797631/external/com_github_google_benchmark/src/benchmark_register.h 
-    ```
+**原因分析**
 
-    编辑benchmark_register.h文件，在其头部（通常在其他标准头文件之后）加入：\#include <limits\>。保存后重新执行编译命令即可。
+新版GCC或Clang对C++标准库头文件的依赖更加严格，某些符号（如 std::numeric\_limits）必须显式包含对应头文件 <limits\> 才能使用。
+
+**解决方法**
+
+在报错提示的源文件中手动添加 \#include <limits\>。例如，若错误发生在以下文件：
+
+```bash
+/root/.cache/bazel/_bazel_root/774c0a1e2be21d5e7cacc54e76797631/external/com_github_google_benchmark/src/benchmark_register.h 
+```
+
+编辑benchmark_register.h文件，在其头部（通常在其他标准头文件之后）加入：\#include <limits\>。保存后重新执行编译命令即可。
