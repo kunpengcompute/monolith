@@ -42,7 +42,6 @@
 
 ## Source Code Compilation
 
-
 1. Obtain the monolith open-source code. Assume that the installation path is `/path/to`.
 
     ```bash

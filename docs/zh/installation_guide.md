@@ -108,7 +108,7 @@
 
 5. 安装鲲鹏系统库。
 
-    本项目依赖KQMalloc和kpglibc两个系统库，假设它们已被安装在“/usr/local/ksl/lib“目录下。openEuler系统可以按照[鲲鹏社区](https://www.hikunpeng.com/document/detail/zh/kunpengaccel/system-lib/dg-avx2ki/kunpengaccel_ksl_16_0004.html)提供的教程进行KQMalloc和kpglibc的安装。Debian系统需要提issue联系工作人员获取。
+    本项目依赖KQMalloc和kpglibc两个系统库，假设它们已被安装在“/usr/local/ksl/lib“目录下。openEuler系统可以按照[鲲鹏社区](https://www.hikunpeng.com/document/detail/zh/kunpengboostkithistory/2530/accel/kunpengaccel_ksl_16_0004.html)提供的教程进行KQMalloc和kpglibc的安装。Debian系统需要提issue联系工作人员获取。
 
 6. 安装Python与NumPy。
 
