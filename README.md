@@ -1,8 +1,8 @@
 # monolith项目介绍
 
-## 版本日志
+## 最新消息
 
-- \[2026.3.30\]：基于ByteDance开源的monolith进行鲲鹏ARM平台的适配与优化。
+- \[2026.03.30\]：基于ByteDance开源的monolith进行鲲鹏ARM平台的适配与优化。
 
 ## 项目简介
 
