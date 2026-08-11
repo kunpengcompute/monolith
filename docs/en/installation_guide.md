@@ -42,7 +42,7 @@
 
 ## Source Code Compilation
 
-1. Obtain the monolith open-source code. Assume that the installation path is `/path/to`.
+1. Obtain the Monolith open-source code. Assume that the installation path is `/path/to`.
 
     ```bash
     cd /path/to
@@ -108,7 +108,7 @@
 
 5. Install the Kunpeng System Library (KSL).
 
-    For openEuler, follow the instructions provided by the [Kunpeng community](https://www.hikunpeng.com/document/detail/en/kunpengaccel/system-lib/dg-avx2ki/kunpengaccel_ksl_16_0003.html). For Debian, you need to submit an issue to contact the support personnel. This project depends on the KQMalloc and kpglibc system libraries. Assume that they have been installed in the `/usr/local/ksl/lib` directory.
+    For openEuler, follow the instructions provided by the [Kunpeng community](https://www.hikunpeng.com/document/detail/en/kunpengboostkithistory/2530/accel/kunpengaccel_ksl_16_0003.html). For Debian, you need to submit an issue to contact the support personnel. This project depends on the KQMalloc and kpglibc system libraries. Assume that they have been installed in the `/usr/local/ksl/lib` directory.
 
     >![notice](public_sys-resources/icon-notice.gif) **NOTICE**
     >Before the installation, verify the software package integrity and read the _Kunpeng BoostKit User License Agreement 2.0_.

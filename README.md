@@ -1,22 +1,23 @@
-# monolith项目介绍
+# Monolith项目介绍
 
 ## 最新消息
 
-- \[2026.03.30\]：基于ByteDance开源的monolith进行鲲鹏ARM平台的适配与优化。
+[2026.06.30]：基于开源的Monolith进行鲲鹏ARM平台的适配与优化。
 
 ## 项目简介
 
-本项目基于开源的monolith大规模实时推荐系统框架，聚焦其核心组件Embedding Lookup模块。该模块负责从大规模稀疏哈希表中高效检索嵌入向量，是在线推理阶段的关键性能瓶颈。为推动monolith在鲲鹏ARM架构平台上的迁移与落地，本项目在确保功能正确性的前提下，对原生代码进行深度适配与性能优化。通过充分挖掘鲲鹏ARM硬件特性，结合编译器编译选项优化、自旋锁调优、内存对齐优化以及ARM SIMD向量化改造等多项技术手段，显著降低Embedding Lookup模块的查表延迟，最终实现ARM平台上的高性能推理能力，为monolith推荐系统框架迁移至ARM架构提供坚实支撑。
+本项目基于开源的Monolith大规模实时推荐系统框架，聚焦其核心组件Embedding Lookup模块。该模块负责从大规模稀疏哈希表中高效检索嵌入向量，是在线推理阶段的关键性能瓶颈。为推动Monolith在鲲鹏ARM架构平台上的迁移与落地，本项目在确保功能正确性的前提下，对原生代码进行深度适配与性能优化。通过充分挖掘鲲鹏ARM硬件特性，结合编译器编译选项优化、自旋锁调优、内存对齐优化以及ARM SIMD向量化改造等多项技术手段，显著降低Embedding Lookup模块的查表延迟，最终实现ARM平台上的高性能推理能力，为Monolith推荐系统框架迁移至ARM架构提供坚实支撑。
 
 ## 目录结构
 
-monolith开源仓项目目录层级介绍如下：
+Monolith开源仓项目目录层级介绍如下：
 
 ```text
 monolith
 ├─ docs
 |  ├─ zh
-|     ├─*.md                              // 文档
+|     ├─ installation_guide.md           // 安装指南
+|     ├─ quick_start.md                  // 快速入门
 |     └─ LICENSE                         // LICENSE文件                                
 ├─ 0001-boostsra-monolith.patch          // 优化patch
 └─ README.md                             // 代码仓介绍
@@ -37,14 +38,14 @@ monolith
 </td>
 <td class="cellrowborder" valign="top" width="17.64176417641764%" headers="mcps1.1.4.1.2 "><p id="p03913372046"><a name="p03913372046"></a><a name="p03913372046"></a><a href="docs/zh/quick_start.md">快速入门</a></p>
 </td>
-<td class="cellrowborder" valign="top" width="72.57725772577258%" headers="mcps1.1.4.1.3 "><p id="p1139217371746"><a name="p1139217371746"></a><a name="p1139217371746"></a>提供<span>monolith</span>快速入门指导。</p>
+<td class="cellrowborder" valign="top" width="72.57725772577258%" headers="mcps1.1.4.1.3 "><p id="p1139217371746"><a name="p1139217371746"></a><a name="p1139217371746"></a>提供<span>Monolith</span>快速入门指导。</p>
 </td>
 </tr>
 <tr id="row2918153732017"><td class="cellrowborder" valign="top" width="9.780978097809781%" headers="mcps1.1.4.1.1 "><p id="p598512211214"><a name="p598512211214"></a><a name="p598512211214"></a>文档</p>
 </td>
 <td class="cellrowborder" valign="top" width="17.64176417641764%" headers="mcps1.1.4.1.2 "><p id="p17918337172020"><a name="p17918337172020"></a><a name="p17918337172020"></a><a href="docs/zh/installation_guide.md">安装指南</a></p>
 </td>
-<td class="cellrowborder" valign="top" width="72.57725772577258%" headers="mcps1.1.4.1.3 "><p id="p15918183742018"><a name="p15918183742018"></a><a name="p15918183742018"></a>提供<span>monolith</span>编译安装方法指导。</p>
+<td class="cellrowborder" valign="top" width="72.57725772577258%" headers="mcps1.1.4.1.3 "><p id="p15918183742018"><a name="p15918183742018"></a><a name="p15918183742018"></a>提供<span>Monolith</span>编译安装方法指导。</p>
 </td>
 </tr>
 </tbody>
@@ -52,7 +53,7 @@ monolith
 
 ## 免责声明
 
-此代码仓计划参与monolith开源组件，仅作monolith适配ARM平台，编码风格遵照原生开源软件，继承原生开源软件安全设计，不破坏原生开源软件设计及编码风格和方式，软件的任何漏洞与安全问题，均由相应的上游社区根据其漏洞和安全响应机制解决。请密切关注上游社区发布的通知和版本更新。鲲鹏计算社区对软件的漏洞及安全问题不承担任何责任。
+此代码仓计划参与Monolith开源组件，仅作Monolith适配ARM平台，编码风格遵照原生开源软件，继承原生开源软件安全设计，不破坏原生开源软件设计及编码风格和方式，软件的任何漏洞与安全问题，均由相应的上游社区根据其漏洞和安全响应机制解决。请密切关注上游社区发布的通知和版本更新。鲲鹏计算社区对软件的漏洞及安全问题不承担任何责任。
 
 ## 贡献指南
 
