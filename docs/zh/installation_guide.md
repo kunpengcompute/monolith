@@ -19,7 +19,7 @@
 </tr>
 <tr id="row3491334133320"><td class="cellrowborder" valign="top" width="30%" headers="mcps1.2.3.1.1 "><p id="p349334163310"><a name="p349334163310"></a><a name="p349334163310"></a>CPU</p>
 </td>
-<td class="cellrowborder" valign="top" width="70%" headers="mcps1.2.3.1.2 "><p id="p1781018616189"><a name="p1781018616189"></a><a name="p1781018616189"></a>鲲鹏920新型号处理器（7270Z/7280Z）</p>
+<td class="cellrowborder" valign="top" width="70%" headers="mcps1.2.3.1.2 "><p id="p1781018616189"><a name="p1781018616189"></a><a name="p1781018616189"></a>鲲鹏920 7270Z/7280Z处理器</p>
 </td>
 </tr>
 <tr id="row06759372337"><td class="cellrowborder" valign="top" width="30%" headers="mcps1.2.3.1.1 "><p id="p136754373331"><a name="p136754373331"></a><a name="p136754373331"></a>内存</p>
@@ -42,7 +42,7 @@
 
 ## 源码编译
 
-1. 获取monolith开源代码。假设安装路径为“/path/to“。
+1. 获取Monolith开源代码。假设安装路径为“/path/to”。
 
     ```bash
     cd /path/to
@@ -74,7 +74,7 @@
 
 4. 安装LLVM 16.0.6。
 
-    1. 假设安装目录为“/path/to/usr“，下载并安装：
+    1. 假设安装目录为“/path/to/usr”，下载并安装：
 
         ```bash
         cd /path/to/usr
@@ -108,7 +108,7 @@
 
 5. 安装鲲鹏系统库。
 
-    本项目依赖KQMalloc和kpglibc两个系统库，假设它们已被安装在“/usr/local/ksl/lib“目录下。openEuler系统可以按照[鲲鹏社区](https://www.hikunpeng.com/document/detail/zh/kunpengboostkithistory/2530/accel/kunpengaccel_ksl_16_0004.html)提供的教程进行KQMalloc和kpglibc的安装。Debian系统需要提issue联系工作人员获取。
+    本项目依赖KQMalloc和kpglibc两个系统库，假设它们已被安装在“/usr/local/ksl/lib”目录下。openEuler系统可以按照[鲲鹏社区](https://www.hikunpeng.com/document/detail/zh/kunpengboostkithistory/2530/accel/kunpengaccel_ksl_16_0004.html)提供的教程进行KQMalloc和kpglibc的安装。Debian系统需要提issue联系工作人员获取。
 
 6. 安装Python与NumPy。
 
@@ -126,7 +126,7 @@
 
 7. 编译源码。
 
-    假设源码存放于“/path/to/monolith“目录下，在本目录下创建一个脚本，命名为test.sh，并写入以下内容。
+    假设源码存放于“/path/to/monolith”目录下，在本目录下创建一个脚本，命名为test.sh，并写入以下内容。
 
     ```bash
     export CC=clang-16
@@ -152,7 +152,7 @@
     >- LD\_PRELOAD：表示预加载鲲鹏优化库以替换默认内存管理和glibc行为。
     >- numactl -C 288-335 -m 6：表示绑定到指定NUMA节点和CPU核心，单NUMA执行。
 
-## 常见问题
+## 故障排除
 
 **问题详细描述**
 
@@ -166,14 +166,14 @@ external/com_github_google_benchmark/src/benchmark_register.h:22:30: error: no m
 
 **原因分析**
 
-新版GCC或Clang对C++标准库头文件的依赖更加严格，某些符号（如 std::numeric\_limits）必须显式包含对应头文件 <limits\> 才能使用。
+新版GCC或Clang对C++标准库头文件的依赖更加严格，某些符号（如std::numeric\_limits）必须显式包含对应头文件<limits\>才能使用。
 
 **解决方法**
 
-在报错提示的源文件中手动添加 \#include <limits\>。例如，若错误发生在以下文件：
+在报错提示的源文件中手动添加`#include <limits>`。例如，若错误发生在以下文件：
 
 ```bash
 /root/.cache/bazel/_bazel_root/774c0a1e2be21d5e7cacc54e76797631/external/com_github_google_benchmark/src/benchmark_register.h 
 ```
 
-编辑benchmark_register.h文件，在其头部（通常在其他标准头文件之后）加入：\#include <limits\>。保存后重新执行编译命令即可。
+编辑`benchmark_register.h`文件，在其头部（通常在其他标准头文件之后）加入`#include <limits>`。保存后重新执行编译命令即可。
