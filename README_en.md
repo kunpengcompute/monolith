@@ -1,8 +1,10 @@
 # Introduction to Monolith
 
+English|[简体中文](./README.md)
+
 ## Latest Updates
 
-[2026.06.30]: Adapted and optimized the  open-source Monolith project for the Kunpeng Arm platform.
+[2026.03.30]: Adapted and optimized the  open-source Monolith project for the Kunpeng Arm platform.
 
 ## Project Introduction
 

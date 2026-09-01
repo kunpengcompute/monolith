@@ -1,8 +1,10 @@
 # Monolith项目介绍
 
+简体中文|[English](./README_en.md)
+
 ## 最新消息
 
-[2026.06.30]：基于开源的Monolith进行鲲鹏ARM平台的适配与优化。
+[2026.03.30]：基于开源的Monolith进行鲲鹏ARM平台的适配与优化。
 
 ## 项目简介
 
@@ -18,6 +20,7 @@ monolith
 |  ├─ zh
 |     ├─ installation_guide.md           // 安装指南
 |     ├─ quick_start.md                  // 快速入门
+|     ├─ release_notes.md                // 版本说明书
 |     └─ LICENSE                         // LICENSE文件                                
 ├─ 0001-boostsra-monolith.patch          // 优化patch
 └─ README.md                             // 代码仓介绍
@@ -40,6 +43,11 @@ monolith
 <tr id="row2918153732017"><td class="cellrowborder" valign="top" width="17.64176417641764%" headers="mcps1.1.4.1.2 "><p id="p17918337172020"><a name="p17918337172020"></a><a name="p17918337172020"></a><a href="docs/zh/installation_guide.md">安装指南</a></p>
 </td>
 <td class="cellrowborder" valign="top" width="72.57725772577258%" headers="mcps1.1.4.1.3 "><p id="p15918183742018"><a name="p15918183742018"></a><a name="p15918183742018"></a>提供<span>Monolith</span>编译安装方法指导。</p>
+</td>
+</tr>
+<tr id="row2918153732019"><td class="cellrowborder" valign="top" width="17.64176417641764%" headers="mcps1.1.4.1.2 "><p id="p17918337172021"><a name="p17918337172021"></a><a name="p17918337172021"></a><a href="docs/zh/release_notes.md">版本说明书</a></p>
+</td>
+<td class="cellrowborder" valign="top" width="72.57725772577258%" headers="mcps1.1.4.1.3 "><p id="p15918183742019"><a name="p15918183742019"></a><a name="p15918183742019"></a>提供<span>Monolith</span>版本说明。</p>
 </td>
 </tr>
 </tbody>
