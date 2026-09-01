@@ -1,5 +1,7 @@
 # Monolith项目介绍
 
+简体中文|[English](./README_en.md)
+
 ## 最新消息
 
 [2026.03.30]：基于开源的Monolith进行鲲鹏ARM平台的适配与优化。
