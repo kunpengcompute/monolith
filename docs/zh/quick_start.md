@@ -64,3 +64,9 @@ Global test environment tear-down
 [==========] 30 tests from 5 test suites ran.(12212 ms    total)
 [  PASSED  ] 30 tests.
 ```
+
+## 修订记录
+
+|发布日期|修订记录|
+|---|---|
+|2026-06-30|第一次正式发布。<br>基于开源的Monolith进行鲲鹏ARM平台的适配与优化。<br>鲲鹏BoostKit版本号：26.1.RC1|
