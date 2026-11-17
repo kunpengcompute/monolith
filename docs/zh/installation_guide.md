@@ -1,44 +1,18 @@
 # 安装指南
 
+本文档介绍Monolith的安装与编译过程，包括环境配置、源码获取、依赖安装和编译运行步骤，适用于需要部署Monolith的用户。
+
 ## 已验证环境
 
 **表 1**  已验证环境
 
-<a name="table15556133111213"></a>
-
-<table><thead align="left"><tr id="row18557031172112"><th class="cellrowborder" valign="top" width="30%" id="mcps1.2.3.1.1"><p id="p16557331132113"><a name="p16557331132113"></a><a name="p16557331132113"></a>项目</p>
-</th>
-<th class="cellrowborder" valign="top" width="70%" id="mcps1.2.3.1.2"><p id="p1455723114217"><a name="p1455723114217"></a><a name="p1455723114217"></a>说明</p>
-</th>
-</tr>
-</thead>
-<tbody><tr id="row144833414330"><td class="cellrowborder" valign="top" width="30%" headers="mcps1.2.3.1.1 "><p id="p64814345332"><a name="p64814345332"></a><a name="p64814345332"></a>操作系统</p>
-</td>
-<td class="cellrowborder" valign="top" width="70%" headers="mcps1.2.3.1.2 "><p id="p1248134123311"><a name="p1248134123311"></a><a name="p1248134123311"></a>Debian12 5.15</p>
-</td>
-</tr>
-<tr id="row3491334133320"><td class="cellrowborder" valign="top" width="30%" headers="mcps1.2.3.1.1 "><p id="p349334163310"><a name="p349334163310"></a><a name="p349334163310"></a>CPU</p>
-</td>
-<td class="cellrowborder" valign="top" width="70%" headers="mcps1.2.3.1.2 "><p id="p1781018616189"><a name="p1781018616189"></a><a name="p1781018616189"></a>鲲鹏920 7270Z/7280Z处理器</p>
-</td>
-</tr>
-<tr id="row06759372337"><td class="cellrowborder" valign="top" width="30%" headers="mcps1.2.3.1.1 "><p id="p136754373331"><a name="p136754373331"></a><a name="p136754373331"></a>内存</p>
-</td>
-<td class="cellrowborder" valign="top" width="70%" headers="mcps1.2.3.1.2 "><p id="p836582411359"><a name="p836582411359"></a><a name="p836582411359"></a>16 × 64GB</p>
-</td>
-</tr>
-<tr id="row16675437133319"><td class="cellrowborder" valign="top" width="30%" headers="mcps1.2.3.1.1 "><p id="p11676193715331"><a name="p11676193715331"></a><a name="p11676193715331"></a>编译器</p>
-</td>
-<td class="cellrowborder" valign="top" width="70%" headers="mcps1.2.3.1.2 "><p id="p11752627183513"><a name="p11752627183513"></a><a name="p11752627183513"></a>Clang 16.0.6</p>
-</td>
-</tr>
-<tr id="row9155154293316"><td class="cellrowborder" valign="top" width="30%" headers="mcps1.2.3.1.1 "><p id="p10155442113315"><a name="p10155442113315"></a><a name="p10155442113315"></a>其他</p>
-</td>
-<td class="cellrowborder" valign="top" width="70%" headers="mcps1.2.3.1.2 "><p id="p31551942193311"><a name="p31551942193311"></a><a name="p31551942193311"></a>Bazel 3.4.0<span id="ph732773071916"><a name="ph732773071916"></a><a name="ph732773071916"></a>；Python 3.10.18</span></p>
-</td>
-</tr>
-</tbody>
-</table>
+| 项目 | 说明 |
+| --- | --- |
+| 操作系统 | Debian12 5.15 |
+| CPU | 鲲鹏920 7270Z/7280Z处理器 |
+| 内存 | 16 × 64GB |
+| 编译器 | Clang 16.0.6 |
+| 其他 | Bazel 3.4.0；Python 3.10.18 |
 
 ## 源码编译
 
@@ -83,7 +57,7 @@
         mv clang+llvm-16.0.6-aarch64-linux-gnu llvm-16.0.6
         ```
 
-        >![](public_sys-resources/icon-note.gif) **说明：** 
+        >![note](public_sys-resources/icon-note.gif) **说明：** 
         >LLVM官方在GitHub的[release](https://github.com/llvm/llvm-project/releases)页面提供了多个平台的预编译二进制包。你也可以进入该页面，找到**clang+llvm-16.0.6-aarch64-linux-gnu.tar.xz**文件并下载。
 
     2. 添加到环境变量。
@@ -100,7 +74,7 @@
 
         预期结果：
 
-        ```bash
+        ```output
         clang version 16.0.6
         Target: aarch64-unknown-linux-gnu
         ...
@@ -146,7 +120,7 @@
     sh test.sh
     ```
 
-    >![](public_sys-resources/icon-note.gif) **说明：** 
+    >![note](public_sys-resources/icon-note.gif) **说明：** 
     >
     >- KQMALLOC\_USE\_THP：表示由系统控制透明大页（THP）是否启用。
     >- LD\_PRELOAD：表示预加载鲲鹏优化库以替换默认内存管理和glibc行为。
@@ -158,7 +132,7 @@
 
 编译过程中，使用较高版本的 GCC或Clang（如 GCC 12 及以上）编译时，可能会出现如下错误。
 
-```bash
+```output
 ERROR: /root/.cache/bazel/_bazel_root/xxxx/external/com_github_google_benchmark/BUILD.bazel:11:11: C++ compilation of rule "@com_github_google benchmark//:benchmark' failed (Exit 1)
 In file included from external/com_github_google_benchmark/src/benchmark_register.cc:15:
 external/com_github_google_benchmark/src/benchmark_register.h:22:30: error: no member named 'numeric_limits' in namespace 'std'
@@ -172,8 +146,14 @@ external/com_github_google_benchmark/src/benchmark_register.h:22:30: error: no m
 
 在报错提示的源文件中手动添加`#include <limits>`。例如，若错误发生在以下文件：
 
-```bash
+```output
 /root/.cache/bazel/_bazel_root/774c0a1e2be21d5e7cacc54e76797631/external/com_github_google_benchmark/src/benchmark_register.h 
 ```
 
 编辑`benchmark_register.h`文件，在其头部（通常在其他标准头文件之后）加入`#include <limits>`。保存后重新执行编译命令即可。
+
+## 修订记录
+
+|文档版本|发布日期|修改说明|
+|--|--|--|
+|01|2026-06-30|第一次正式发布。|
