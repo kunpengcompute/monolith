@@ -1,6 +1,6 @@
 # 快速入门
 
-请用户先按照《[安装指南](./installation_guide.md)》完成安装，再执行本文档内容。
+本文档介绍快速入门，包含性能测试与单元测试的执行方法，适用于需要进行Monolith性能评估和功能验证的用户。请用户先按照《[安装指南](./installation_guide.md)》完成安装，再执行本文档内容。
 
 ## 性能测试
 
@@ -54,7 +54,7 @@ cd /path/to/monolith
 
 功能测试结果如下：
 
-```bash
+```output
 ......
 [----------] 2 tests from SkipZeroEmbedding/EmbeddingHashTableSkipZeroEmbeddingTest
 [ RUN      ] SkipZeroEmbedding/EmbeddingHashTableSkipZeroEmbeddingTest.AssignSkipZeroEmbedding/0 
@@ -67,6 +67,6 @@ Global test environment tear-down
 
 ## 修订记录
 
-|发布日期|修订记录|
-|---|---|
-|2026-06-30|第一次正式发布。<br>基于开源的Monolith进行鲲鹏ARM平台的适配与优化。<br>鲲鹏BoostKit版本号：26.1.RC1|
+|文档版本|发布日期|修改说明|
+|--|--|--|
+|01|2026-06-30|第一次正式发布。|
